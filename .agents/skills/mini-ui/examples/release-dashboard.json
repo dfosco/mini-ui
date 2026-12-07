@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "root": {
+    "type": "Card", "title": "Release readiness", "header": "outside",
+    "children": [
+      {"type":"Typography","text":"Snapshot for the release review","size":"small","muted":true},
+      {"type":"AvatarStack","label":"Release team","avatars":[{"label":"Avery Chen","shape":"round"},{"label":"Jordan Lee","shape":"square"},{"label":"Sam Rivera","shape":"hexagon"}]},
+      {"type":"Row","children":[
+        {"type":"GridCard","title":"Readiness","rows":[
+          [{"type":"Text","text":"Complete","variant":"muted"},{"type":"Text","text":"12 tasks"}],
+          [{"type":"Text","text":"Remaining","variant":"muted"},{"type":"Text","text":"3 tasks"}]
+        ]},
+        {"type":"Col","children":[
+          {"type":"Metrics","items":[{"label":"Pass rate","value":"98%"}]},
+          {"type":"Chart","variant":"line","label":"Daily checks","points":[{"label":"Mon","value":12},{"label":"Tue","value":19},{"label":"Wed","value":15}]}
+        ]}
+      ]},
+      {"type":"Plan","steps":[{"label":"Draft","status":"done"},{"label":"Review","status":"active"},{"label":"Ship","status":"pending"}]},
+      {"type":"Table","caption":"Owners","columns":[{"id":"area","label":"Area"},{"id":"owner","label":"Owner"}],"rows":[{"id":"design","cells":["Design","Avery"]},{"id":"docs","cells":["Docs","Sam"]}]},
+      {"type":"List","label":"Follow-ups","children":[
+        {"type":"ListItem","title":"Review onboarding","description":"Confirm the empty state and the first-run flow.","metadata":[{"label":"Owner","value":"Avery"},{"label":"Priority","value":"High"},{"label":"Status","value":"In review"}]},
+        {"type":"ListItem","title":"Verify keyboard navigation","description":"Walk through the settings form without a mouse.","metadata":[{"label":"Owner","value":"Jordan"},{"label":"Priority","value":"High"},{"label":"Status","value":"In progress"}]},
+        {"type":"ListItem","title":"Update release notes","description":"Add the new preferences and link to the setup guide.","metadata":[{"label":"Owner","value":"Sam"},{"label":"Priority","value":"Normal"},{"label":"Status","value":"Ready"}]}
+      ]}
+    ]
+  }
+}

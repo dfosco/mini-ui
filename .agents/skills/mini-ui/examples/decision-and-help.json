@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "root": {"type":"Col","children":[
+    {"type":"Card","title":"Choose a rollout","children":[
+      {"type":"Choice","id":"rollout","label":"Rollout speed","submitLabel":"Confirm rollout","options":[{"id":"gradual","label":"Gradual"},{"id":"all","label":"All at once"}]}
+    ]},
+    {"type":"Card","title":"Request a follow-up","children":[
+      {"type":"Form","id":"followup","label":"Follow-up","fields":[{"id":"topic","label":"Topic","required":true}],"submitLabel":"Request follow-up"}
+    ]},
+    {"type":"Card","title":"Review options","children":[
+      {"type":"Row","children":[
+        {"type":"Dropdown","id":"scope","label":"Review scope","options":[{"id":"current","label":"Current release"},{"id":"next","label":"Next release"}]},
+        {"type":"Popover","label":"Help","title":"About review scope","children":[
+          {"type":"Icon","icon":"info"},
+          {"type":"Text","text":"Pick a scope before asking for a summary."},
+          {"type":"Link","label":"Base UI documentation","href":"https://base-ui.com/react/components","underline":"hover"}
+        ]}
+      ]},
+      {"type":"ButtonGroup","label":"Review actions","children":[
+        {"type":"Button","id":"summarize","label":"Summarize","size":"small"},
+        {"type":"IconButton","id":"inspect","label":"Inspect details","icon":"search","size":"small","variant":"invisible"}
+      ]}
+    ]}
+  ]}
+}

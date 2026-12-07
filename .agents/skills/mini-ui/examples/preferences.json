@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "root": {"type":"Card","title":"Project preferences","children":[
+    {"type":"Tabs","label":"Preferences","defaultValue":"project","items":[
+      {"id":"project","label":"Project","children":[{"type":"Col","children":[
+        {"type":"TextInput","id":"projectName","label":"Project name","defaultValue":"Workshop"},
+        {"type":"Textarea","id":"description","label":"Description","rows":3},
+        {"type":"SegmentedControl","id":"density","label":"Density","defaultValue":"compact","options":[{"id":"compact","label":"Compact"},{"id":"roomy","label":"Roomy"}]}
+      ]}]},
+      {"id":"notifications","label":"Notifications","children":[{"type":"Col","children":[
+        {"type":"Slider","id":"volume","label":"Volume","min":0,"max":100,"step":5,"defaultValue":50},
+        {"type":"Toggle","id":"alerts","label":"Enable alerts","defaultChecked":true},
+        {"type":"Checkbox","id":"drafts","label":"Include drafts"},
+        {"type":"Row","children":[
+          {"type":"RadioInput","name":"visibility","value":"private","label":"Private","defaultChecked":true},
+          {"type":"RadioInput","name":"visibility","value":"public","label":"Public"}
+        ]}
+      ]}]}
+    ]},
+    {"type":"Button","id":"save","label":"Apply changes","variant":"primary","icon":"check"}
+  ]}
+}

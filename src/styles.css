@@ -1,0 +1,378 @@
+@reference "tailwindcss";
+
+:where([data-mini-ui]) {
+  @apply m-0 min-w-0 font-sans text-sm leading-normal antialiased;
+  --mini-ui-border: var(--hc-color-border, light-dark(#d0d7de, #30363d));
+  --mini-ui-surface: var(--hc-color-background, light-dark(#fff, #0d1117));
+  --mini-ui-muted-surface: var(--hc-color-background-muted, light-dark(#f6f8fa, #151b23));
+  --mini-ui-accent: var(--hc-color-foreground-accent, light-dark(#0969da, #58a6ff));
+  color: var(--hc-color-foreground, light-dark(#1f2328, #e6edf3));
+  overflow-wrap: anywhere;
+}
+
+:where([data-mini-ui="Card"]) {
+  @apply box-border rounded-lg p-4;
+  border: 1px solid var(--mini-ui-border);
+  background: var(--mini-ui-surface);
+}
+
+:where([data-mini-ui="Card"], [data-mini-ui="Card"] > [data-slot="body"], [data-mini-ui="Col"], [data-mini-ui="Row"]) {
+  @apply flex min-w-0 gap-3;
+}
+:where([data-mini-ui="Card"], [data-mini-ui="Card"] > [data-slot="body"], [data-mini-ui="Col"]) {
+  @apply flex-col;
+}
+:where([data-mini-ui="Row"]) { @apply flex-wrap; }
+
+:where([data-mini-ui="Image"]) {
+  @apply block aspect-square w-full max-w-full rounded-md object-cover;
+  background: var(--mini-ui-muted-surface);
+}
+:where([data-mini-ui="Image"][data-ratio="landscape"]) { aspect-ratio: 4 / 3; }
+:where([data-mini-ui="Image"][data-ratio="portrait"]) { aspect-ratio: 3 / 4; }
+:where([data-mini-ui="Image"][data-fit="contain"]) { @apply object-contain; }
+:where([data-mini-ui="Row"] > :is([data-mini-ui="Card"], [data-mini-ui="Row"], [data-mini-ui="Col"])) {
+  flex: 1 1 min(100%, 10rem);
+}
+
+:where([data-mini-ui="Card"] > [data-slot="title"]) {
+  @apply m-0;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+:where([data-mini-ui="Card"][data-header="outside"]) {
+  @apply border-0 bg-transparent p-0;
+}
+:where([data-mini-ui="Card"][data-header="outside"] > [data-slot="body"]) {
+  @apply rounded-lg p-4;
+  border: 1px solid var(--mini-ui-border);
+  background: var(--mini-ui-surface);
+}
+:where([data-mini-ui="Card"][data-layout="grid"], [data-mini-ui="Card"][data-layout="grid"] > [data-slot="body"]) {
+  @apply gap-0 p-0;
+}
+:where([data-mini-ui="Card"][data-layout="grid"][data-header="outside"]) { @apply gap-3; }
+:where([data-mini-ui="Card"][data-layout="grid"][data-header="inside"] > [data-slot="title"]) {
+  @apply p-4;
+  border-block-end: 1px solid var(--mini-ui-border);
+}
+:where([data-mini-ui="Card"][data-layout="grid"] > [data-slot="body"] > [data-slot="grid-row"]) {
+  @apply grid;
+}
+:where([data-mini-ui="Card"][data-layout="grid"] > [data-slot="body"] > [data-slot="grid-row"] + [data-slot="grid-row"]) {
+  border-block-start: 1px solid var(--mini-ui-border);
+}
+:where([data-mini-ui="Card"][data-layout="grid"] > [data-slot="body"] > [data-slot="grid-row"] > [data-slot="grid-cell"]) {
+  @apply flex min-w-0 flex-col gap-3 p-4;
+}
+:where([data-mini-ui="Card"][data-layout="grid"] > [data-slot="body"] > [data-slot="grid-row"] > [data-slot="grid-cell"] + [data-slot="grid-cell"]) {
+  border-inline-start: 1px solid var(--mini-ui-border);
+}
+
+:where([data-mini-ui="Table"]) {
+  @apply overflow-x-auto rounded-lg;
+  border: 1px solid var(--mini-ui-border);
+  background: var(--mini-ui-surface);
+}
+:where([data-mini-ui="Table"] > table) {
+  @apply w-full border-collapse text-start;
+  color: inherit;
+  font: inherit;
+}
+:where([data-mini-ui="Table"] > table > caption) { @apply px-4 py-3 text-start font-semibold; }
+:where([data-mini-ui="Table"] > table > :is(thead, tbody) > tr > :is(th, td)) {
+  @apply px-4 py-3 text-start align-top;
+  border-block-start: 1px solid var(--mini-ui-border);
+}
+:where([data-mini-ui="Table"] > table > thead > tr > th) {
+  @apply font-medium;
+  background: var(--mini-ui-muted-surface);
+}
+:where([data-mini-ui="Table"] > table > :is(thead, tbody) > tr > :is(th, td) + :is(th, td)) {
+  border-inline-start: 1px solid var(--mini-ui-border);
+}
+:where([data-mini-ui="List"]) {
+  @apply list-none rounded-lg p-0;
+  border: 1px solid var(--mini-ui-border);
+  background: var(--mini-ui-surface);
+}
+:where([data-mini-ui="ListItem"]) { @apply grid list-none gap-1 px-4 py-3; }
+:where([data-mini-ui="ListItem"] + [data-mini-ui="ListItem"]) { border-block-start: 1px solid var(--mini-ui-border); }
+:where([data-mini-ui="ListItem"] > strong) { @apply font-semibold; }
+:where([data-mini-ui="ListItem"] > p) {
+  @apply m-0 text-xs;
+  color: var(--hc-color-foreground-muted, light-dark(#59636e, #9198a1));
+}
+:where([data-mini-ui="ListItem"] > dl) { @apply m-0 mt-2 flex flex-wrap gap-x-3 gap-y-1; }
+:where([data-mini-ui="ListItem"] > dl > div) { @apply grid; }
+:where([data-mini-ui="ListItem"] > dl > div > dt) { @apply text-xs font-bold; }
+:where([data-mini-ui="ListItem"] > dl > div > dd) { @apply m-0 text-xs font-normal; }
+
+:where([data-mini-ui="Avatar"]) {
+  @apply box-border inline-grid size-8 shrink-0 border-0 p-px align-middle;
+  background: var(--mini-ui-border);
+}
+:where(button[data-mini-ui="Avatar"]) { @apply cursor-pointer; }
+:where(button[data-mini-ui="Avatar"]:is(:hover, :focus-visible, [aria-pressed="true"])) {
+  background: var(--mini-ui-accent);
+}
+:where(button[data-mini-ui="Avatar"]:is(:focus-visible, [aria-pressed="true"])) { @apply relative z-10 p-0.5; }
+:where([data-mini-ui="Avatar"][data-size="24"]) { @apply size-6; }
+:where([data-mini-ui="Avatar"] > span) {
+  @apply grid min-h-0 min-w-0 place-items-center overflow-hidden text-xs font-semibold;
+  background: var(--mini-ui-muted-surface);
+}
+:where([data-mini-ui="Avatar"] img) { @apply block size-full object-cover; }
+:where([data-mini-ui="Avatar"][data-shape="round"], [data-mini-ui="Avatar"][data-shape="round"] > span) { @apply rounded-full; }
+:where([data-mini-ui="Avatar"][data-shape="square"], [data-mini-ui="Avatar"][data-shape="square"] > span) { @apply rounded-sm; }
+:where([data-mini-ui="Avatar"][data-shape="hexagon"], [data-mini-ui="Avatar"][data-shape="hexagon"] > span) {
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+:where([data-mini-ui="AvatarStack"]) { @apply inline-flex flex-wrap items-center; }
+:where([data-mini-ui="AvatarStack"] > [data-mini-ui="Avatar"] + [data-mini-ui="Avatar"]) { margin-inline-start: -0.5rem; }
+
+:where([data-mini-ui="Choice"], [data-mini-ui="Form"], [data-mini-ui] [data-slot="group"], [data-mini-ui="Chart"]) {
+  @apply grid min-w-0 gap-3;
+}
+
+:where([data-mini-ui="Text"][data-variant="muted"], [data-mini-ui="Metrics"] [data-slot="label"], [data-mini-ui="Plan"] [data-slot="status"]) {
+  color: var(--hc-color-foreground-muted, light-dark(#59636e, #9198a1));
+}
+
+:where([data-mini-ui="Metrics"]) {
+  @apply grid gap-3;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+}
+
+:where([data-mini-ui="Metrics"] > [data-slot="item"]) {
+  @apply rounded-md p-3;
+  background: var(--mini-ui-muted-surface);
+}
+
+:where([data-mini-ui="Metrics"] [data-slot="value"]) { @apply m-0; font-weight: 600; }
+:where([data-mini-ui="Plan"], [data-mini-ui="Chart"] [data-slot="summary"]) { @apply my-0 ps-5; }
+:where([data-mini-ui="Plan"]) { @apply list-decimal; }
+:where([data-mini-ui="Chart"] [data-slot="summary"]) { @apply list-disc; }
+:where([data-mini-ui="Chart"] [data-slot="plot"]) {
+  @apply block w-full;
+  color: var(--hc-color-foreground-accent, light-dark(#0969da, #58a6ff));
+}
+
+:where([data-mini-ui="Choice"] [data-slot="group"], [data-mini-ui="Form"] [data-slot="label"]) {
+  @apply flex flex-col items-start gap-2;
+}
+:where([data-mini-ui="Choice"] [data-slot="group"] > p, [data-mini-ui="Form"] [data-slot="label"], [data-mini-ui="Form"] legend) {
+  @apply m-0 font-medium;
+}
+:where([data-mini-ui="Choice"] [data-slot="option"]) {
+  @apply flex items-center gap-2 font-normal;
+}
+:where([data-mini-ui="Choice"] [data-slot="indicator"]) {
+  @apply box-border flex size-4 shrink-0 items-center justify-center rounded-full p-0;
+  border: 1px solid var(--mini-ui-border);
+  background: var(--mini-ui-surface);
+  color: var(--mini-ui-accent);
+}
+:where([data-mini-ui="Choice"] [data-slot="indicator"][data-checked]) { border-color: currentColor; }
+:where([data-mini-ui="Choice"] [data-slot="radio-dot"]) {
+  @apply flex items-center justify-center data-unchecked:hidden before:size-2 before:rounded-full before:bg-current;
+}
+:where([data-mini-ui="Form"] [data-slot="group"]) { @apply m-0 p-0; border: 0; }
+:where([data-mini-ui="Form"] [data-slot="input"]) {
+  @apply box-border h-9 w-40 max-w-full rounded-md px-3 font-normal;
+}
+:where([data-mini-ui] [data-slot="submit"]) {
+  @apply box-border flex h-9 items-center justify-center gap-2 justify-self-start whitespace-nowrap rounded-md px-3 font-medium select-none;
+}
+:where([data-mini-ui="Form"] [data-slot="input"], [data-mini-ui] [data-slot="submit"]) {
+  @apply font-sans text-sm;
+  border: 1px solid var(--mini-ui-border);
+  background: var(--mini-ui-surface);
+  color: inherit;
+}
+:where([data-mini-ui="Form"] [data-slot="input"]) { @apply any-pointer-coarse:text-base; }
+:where([data-mini-ui] [data-slot="submit"]:enabled:hover) { background: var(--mini-ui-muted-surface); }
+:where([data-mini-ui] [data-slot="submit"]:disabled) {
+  color: var(--hc-color-foreground-muted, light-dark(#59636e, #9198a1));
+  background: var(--mini-ui-muted-surface);
+}
+:where([data-mini-ui] :focus-visible) {
+  outline: 2px solid var(--mini-ui-accent);
+  outline-offset: 2px;
+}
+
+:where([data-mini-ui="Button"]) {
+  @apply box-border inline-flex h-9 max-w-full items-center justify-center gap-2 rounded-md px-3 font-medium;
+  border: 1px solid var(--mini-ui-border);
+  background: var(--mini-ui-muted-surface);
+}
+:where([data-mini-ui="Button"][data-variant="primary"]) {
+  border-color: transparent;
+  background: var(--hc-color-foreground, light-dark(#1f2328, #e6edf3));
+  color: var(--mini-ui-surface);
+}
+:where([data-mini-ui="Button"][data-variant="invisible"]) {
+  border-color: transparent;
+  background: transparent;
+}
+:where([data-mini-ui="Button"]:enabled:hover) {
+  background: color-mix(in srgb, currentColor 10%, var(--mini-ui-muted-surface));
+}
+:where([data-mini-ui="Button"][data-variant="primary"]:enabled:hover) {
+  background: color-mix(in srgb, var(--hc-color-foreground, light-dark(#1f2328, #e6edf3)) 88%, var(--mini-ui-surface));
+}
+:where([data-mini-ui="Button"]:focus-visible) {
+  outline: 2px solid var(--mini-ui-accent);
+  outline-offset: 2px;
+}
+:where([data-mini-ui="Button"]:disabled) { @apply opacity-50; }
+:where([data-mini-ui="Button"][data-size="small"]) { @apply h-7 gap-1 px-2 text-xs; }
+:where([data-mini-ui="Button"][data-icon-only]) { @apply w-9 shrink-0 p-0; }
+:where([data-mini-ui="Button"][data-icon-only][data-size="small"]) { @apply w-7; }
+:where([data-mini-ui="Button"][data-icon-only] span, [data-mini-ui="Button"][data-icon-only] svg) {
+  @apply block size-4;
+}
+:where([data-mini-ui="ButtonGroup"]) {
+  @apply inline-flex items-stretch;
+}
+:where([data-mini-ui="ButtonGroup"] > [data-mini-ui="Button"]) {
+  border-color: var(--mini-ui-border);
+}
+:where([data-mini-ui="ButtonGroup"] > [data-mini-ui="Button"]:not(:first-child)) {
+  border-inline-start-width: 0;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+:where([data-mini-ui="ButtonGroup"] > [data-mini-ui="Button"]:not(:last-child)) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+:where([data-mini-ui="ButtonGroup"] > [data-mini-ui="Button"]:focus-visible) {
+  position: relative;
+  z-index: 1;
+}
+:where([data-mini-ui="SegmentedControl"]) {
+  @apply inline-flex flex-wrap items-center gap-1 rounded-md p-1;
+  border: 1px solid var(--mini-ui-border);
+  background: var(--mini-ui-muted-surface);
+}
+:where([data-mini-ui="SegmentedControl"] button, [data-mini-ui="Dropdown"] [role="menuitem"]) {
+  @apply rounded-sm border-0 bg-transparent px-2 py-1 text-start font-sans text-sm;
+  color: inherit;
+}
+:where([data-mini-ui="SegmentedControl"] button[data-checked], [data-mini-ui="Dropdown"] [data-highlighted]) {
+  background: var(--mini-ui-muted-surface);
+  box-shadow: inset 0 0 0 1px var(--mini-ui-border);
+}
+:where([data-mini-ui="SegmentedControl"] button[data-checked]) { background: var(--mini-ui-surface); }
+:where([data-mini-ui="SegmentedControl"] button:disabled, [data-mini-ui="Dropdown"] [data-disabled]) { @apply opacity-50; }
+:where([data-mini-ui="Positioner"]) { z-index: 20; }
+:where([data-mini-ui="Dropdown"], [data-mini-ui="Popover"]) {
+  @apply grid max-w-64 gap-1 rounded-lg p-1 shadow-md;
+  border: 1px solid var(--mini-ui-border);
+  background: var(--mini-ui-surface);
+}
+:where([data-mini-ui="Popover"]) { @apply gap-3 p-4; }
+:where([data-mini-ui="Popover"] > h2) { @apply m-0 text-base font-semibold; }
+
+:where(h1[data-mini-ui="Typography"]) { @apply text-3xl font-semibold; }
+:where(h2[data-mini-ui="Typography"]) { @apply text-2xl font-semibold; }
+:where(h3[data-mini-ui="Typography"]) { @apply text-xl font-semibold; }
+:where(h4[data-mini-ui="Typography"]) { @apply text-base font-semibold; }
+:where(strong[data-mini-ui="Typography"]) { @apply font-bold; }
+:where(em[data-mini-ui="Typography"]) { @apply italic; }
+:where([data-mini-ui="Typography"][data-size="small"]) { @apply text-xs; }
+:where([data-mini-ui="Typography"][data-size="large"]) { @apply text-base; }
+:where([data-mini-ui="Typography"][data-muted]) { color: var(--hc-color-foreground-muted, light-dark(#59636e, #9198a1)); }
+:where([data-mini-ui="Typography"] > :is(strong, em, a)[data-mini-ui]) { font-size: inherit; }
+:where([data-mini-ui="Typography"] > :is(strong, em)[data-mini-ui]:not([data-muted])) { color: inherit; }
+:where([data-mini-ui="Link"]) {
+  @apply underline-offset-2;
+  color: var(--mini-ui-accent);
+}
+:where([data-mini-ui="Link"][data-underline="always"], [data-mini-ui="Link"]:hover, [data-mini-ui="Link"]:focus-visible) {
+  @apply underline;
+}
+:where([data-mini-ui="Link"][data-underline="hover"]:not(:hover):not(:focus-visible)) { @apply no-underline; }
+:where([data-mini-ui="Link"]:focus-visible) { outline: 2px solid var(--mini-ui-accent); outline-offset: 2px; }
+
+:where([data-mini-ui="Tabs"]) { @apply grid gap-3; }
+:where([data-mini-ui="Tabs"] [role="tablist"]) {
+  @apply flex flex-wrap gap-2;
+  border-bottom: 1px solid var(--mini-ui-border);
+}
+:where([data-mini-ui="Tabs"] [role="tab"]) {
+  @apply rounded-t-md border-0 bg-transparent px-3 py-2 font-sans text-sm font-medium;
+  border-bottom: 2px solid transparent;
+  color: inherit;
+}
+:where([data-mini-ui="Tabs"] [role="tab"][aria-selected="true"]) {
+  border-bottom-color: var(--mini-ui-accent);
+  color: var(--mini-ui-accent);
+}
+:where([data-mini-ui="Tabs"] [role="tab"]:disabled, [data-mini-ui="Input"] :disabled) { @apply opacity-50; }
+
+:where([data-mini-ui="Input"]) { @apply flex items-center gap-2; }
+:where([data-mini-ui="Input"]:is([data-kind="text"], [data-kind="textarea"], [data-kind="slider"])) {
+  @apply flex-col items-stretch font-medium;
+}
+:where([data-mini-ui="Input"]:is([data-kind="text"], [data-kind="slider"]) > span) { order: -1; }
+:where([data-mini-ui="Input"] :is([type="text"], textarea)) {
+  @apply box-border w-full min-w-0 rounded-md px-3 py-2 font-sans text-sm font-normal any-pointer-coarse:text-base;
+  border: 1px solid var(--mini-ui-border);
+  background: var(--mini-ui-surface);
+  color: inherit;
+}
+:where([data-mini-ui="Input"] textarea) { resize: vertical; }
+:where([data-mini-ui="Input"] input) { margin: 0; accent-color: var(--mini-ui-accent); }
+:where([data-mini-ui="Input"]:is([data-kind="checkbox"], [data-kind="radio"]) input) {
+  @apply box-border grid size-4 shrink-0 appearance-none place-items-center rounded-sm;
+  border: 1px solid var(--mini-ui-border);
+  background: var(--mini-ui-surface);
+}
+:where([data-mini-ui="Input"][data-kind="radio"] input) { @apply rounded-full; }
+:where([data-mini-ui="Input"]:is([data-kind="checkbox"], [data-kind="radio"]) input:checked) {
+  border-color: var(--mini-ui-accent);
+  background: var(--mini-ui-accent);
+  color: var(--mini-ui-surface);
+}
+:where([data-mini-ui="Input"][data-kind="checkbox"] input:checked)::before {
+  width: 5px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+  content: "";
+}
+:where([data-mini-ui="Input"][data-kind="radio"] input:checked)::before {
+  @apply size-1.5 rounded-full;
+  background: currentColor;
+  content: "";
+}
+@media (forced-colors: active) {
+  :where([data-mini-ui="Input"]:is([data-kind="checkbox"], [data-kind="radio"]) input) {
+    appearance: auto;
+  }
+  :where([data-mini-ui="Input"]:is([data-kind="checkbox"], [data-kind="radio"]) input)::before {
+    content: none;
+  }
+}
+:where([data-mini-ui="Input"] [role="switch"]) {
+  @apply relative box-border h-5 w-9 shrink-0 appearance-none rounded-full border border-solid;
+  border-color: var(--mini-ui-border);
+  background: var(--mini-ui-muted-surface);
+}
+:where([data-mini-ui="Input"] [role="switch"])::before {
+  @apply absolute size-3 rounded-full;
+  inset-block-start: 3px;
+  inset-inline-start: 3px;
+  background: currentColor;
+  content: "";
+}
+:where([data-mini-ui="Input"] [role="switch"]:checked) {
+  color: var(--mini-ui-surface);
+  background: var(--mini-ui-accent);
+}
+:where([data-mini-ui="Input"] [role="switch"]:checked)::before { inset-inline-start: auto; inset-inline-end: 3px; }
