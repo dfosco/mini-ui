@@ -51,3 +51,8 @@ Body `Typography` supports `size="small"`, `"medium"` (default), or `"large"` an
 Supply the exported JSON Schema when prompting a model. The skill uses `hc:ui` fences by convention. The host decides where to recognize them, strips the fence after it closes, and passes its body to `SpecRenderer`. Keep ordinary Markdown and other host protocols separate.
 
 An explicit submit calls `onSubmit` with a typed result. mini-ui does not send a message or execute an action. The host decides what to do with the result, including whether to send it into the originating conversation.
+
+## Design Notebook
+
+Open the [Design Notebook](notebook/) in Hypercanvas for an interactive document
+with editable JSON, live rendering, validation feedback, and submitted actions.

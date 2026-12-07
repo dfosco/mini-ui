@@ -1,0 +1,8 @@
+{
+  "formatVersion": 1,
+  "id": "f91512b8-3a92-4777-ad83-0941d8d95c22",
+  "title": "JSON playground",
+  "runtime": { "id": "@dfosco/statefully", "version": "0.2.1" },
+  "entry": "index.html",
+  "views": [{ "id": "default", "title": "JSON playground", "path": "/" }]
+}

@@ -1,0 +1,12 @@
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+body { margin: 0; }
+main { padding: 1rem; }
+nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+nav button[aria-pressed=true] { outline: 2px solid Highlight; }
+.playground { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+label { display: grid; align-content: start; gap: .5rem; }
+textarea { box-sizing: border-box; width: 100%; min-height: 20rem; font: .85rem/1.5 monospace; }
+h2 { font-size: 1rem; margin: 0 0 .5rem; }
+main > section { margin-top: 1rem; }
+pre { overflow: auto; }
+@media (max-width: 640px) { .playground { grid-template-columns: minmax(0, 1fr); } }

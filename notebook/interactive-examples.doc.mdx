@@ -1,0 +1,31 @@
+---
+formatVersion: 1
+id: a9898d01-863f-44ed-829d-8354b49bbfaf
+title: "Interactive examples"
+---
+import { Prototype } from 'design-notebook/docs'
+
+# Interactive examples
+
+mini-ui turns a bounded JSON document into React controls. Change the JSON in
+the playground to see the rendered result next to it. Try selecting an option
+in **Decision and help**, then click **Confirm rollout** to inspect the submitted
+action. Nothing is sent to an agent or server.
+
+<Prototype artifactId="f91512b8-3a92-4777-ad83-0941d8d95c22" viewId="default" title="Interactive mini-ui JSON playground" />
+
+## What to try
+
+- **Decision and help:** select an option, open a popover, and submit a choice.
+- **Preferences:** edit the project name and change a notification setting. Submit to see only the changed values.
+- **Release dashboard:** explore cards, metrics, tables, and lists without an action.
+- Delete a closing brace to see the validation fallback, then reset the example.
+
+## Embed it in another application
+
+Import `SpecRenderer` and `@dfosco/mini-ui/styles.css`. Pass the raw JSON string
+as `source` and handle typed actions with `onSubmit`. If your host accepts
+`hc:ui` Markdown blocks, wait for the closing fence and pass only its contents.
+
+For model prompts, export `compositionSchema` from `@dfosco/mini-ui/schema`.
+Hosts can also call `parseSpec` without loading React.

@@ -1,0 +1,25 @@
+{
+  "hotPool": {
+    "load_balancer": false,
+    "pools": {
+      "terminal": {
+        "pool_size": 0
+      },
+      "copilot": {
+        "pool_size": 0
+      },
+      "claude": {
+        "pool_size": 0
+      },
+      "codex": {
+        "pool_size": 0
+      },
+      "opencode": {
+        "pool_size": 0
+      },
+      "prompt": {
+        "pool_size": 0
+      }
+    }
+  }
+}

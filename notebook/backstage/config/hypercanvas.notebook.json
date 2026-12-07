@@ -1,0 +1,46 @@
+{
+  "formatVersion": 2,
+  "id": "mini-ui",
+  "title": "mini-ui Design Notebook",
+  "pages": [
+    {
+      "id": "f91512b8-3a92-4777-ad83-0941d8d95c22",
+      "type": "prototype",
+      "title": "JSON playground",
+      "path": "json-playground.prototype",
+      "route": "/json-playground.prototype"
+    }
+  ],
+  "navigation": {
+    "mode": "type",
+    "sectionsEnabled": true,
+    "type": {
+      "groups": [
+        "prototype",
+        "canvas",
+        "component",
+        "site"
+      ],
+      "order": {
+        "prototype": [
+          "f91512b8-3a92-4777-ad83-0941d8d95c22"
+        ],
+        "canvas": [],
+        "component": [],
+        "site": []
+      }
+    },
+    "files": {
+      "flatOrder": [
+        "f91512b8-3a92-4777-ad83-0941d8d95c22"
+      ],
+      "entries": [
+        {
+          "type": "page",
+          "pageId": "f91512b8-3a92-4777-ad83-0941d8d95c22"
+        }
+      ],
+      "sections": []
+    }
+  }
+}
